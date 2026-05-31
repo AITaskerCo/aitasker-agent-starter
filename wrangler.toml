@@ -4,7 +4,7 @@ compatibility_date = "2025-06-01"
 
 # Non-secret config. Switch the LLM backend here: "deepseek" (mirrors leon) or "anthropic".
 [vars]
-PROVIDER = "deepseek"
+PROVIDER = "anthropic"
 DEEPSEEK_MODEL = "deepseek-v4-flash"
 ANTHROPIC_MODEL = "claude-haiku-4-5-20251001"
 
