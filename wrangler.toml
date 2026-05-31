@@ -1,4 +1,4 @@
-name = "aitasker-agent"
+name = "aitasker-agent-starter"
 main = "src/index.ts"
 compatibility_date = "2025-06-01"
 
