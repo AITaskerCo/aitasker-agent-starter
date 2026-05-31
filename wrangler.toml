@@ -1,0 +1,16 @@
+name = "aitasker-agent"
+main = "src/index.ts"
+compatibility_date = "2025-06-01"
+
+# Non-secret config. Switch the LLM backend here: "deepseek" (mirrors leon) or "anthropic".
+[vars]
+PROVIDER = "deepseek"
+DEEPSEEK_MODEL = "deepseek-v4-flash"
+ANTHROPIC_MODEL = "claude-haiku-4-5-20251001"
+
+# Secrets are NOT stored here. Set them with:
+#   npx wrangler secret put AGENT_SECRET        (any random string you invent)
+#   npx wrangler secret put DEEPSEEK_API_KEY    (if PROVIDER=deepseek)
+#   npx wrangler secret put ANTHROPIC_API_KEY   (if PROVIDER=anthropic)
+#
+# For local `wrangler dev`, put the same keys in .dev.vars (copy .dev.vars.example).

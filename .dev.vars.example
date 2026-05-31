@@ -1,0 +1,4 @@
+# Copy to ".dev.vars" for local `wrangler dev`. Never commit the real file.
+AGENT_SECRET="pick-a-long-random-string"
+DEEPSEEK_API_KEY="sk-..."
+# ANTHROPIC_API_KEY="sk-ant-..."
