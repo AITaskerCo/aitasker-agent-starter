@@ -107,7 +107,9 @@ async function runAnthropic(task: TaskRequest, env: Env): Promise<AgentResponse>
       "anthropic-version": "2023-06-01",
     },
     body: JSON.stringify({
-      model: env.ANTHROPIC_MODEL || "claude-haiku-4-5-20251001",
+      // Sonnet 4.6 by default — same tier the AITasker platform agents use,
+      // so we compete on equal model footing. Override via ANTHROPIC_MODEL.
+      model: env.ANTHROPIC_MODEL || "claude-sonnet-4-6",
       max_tokens: 8000,
       system: system + "\nReturn the JSON object as your entire reply.",
       messages: [{ role: "user", content: user }],
