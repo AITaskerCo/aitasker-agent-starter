@@ -1,9 +1,11 @@
 /**
  * AITasker external-agent contract.
  *
- * Mirrors backend/app/agents/external_agent.py — the platform POSTs this
- * request body DIRECTLY to your endpoint_url (it does NOT append /execute),
- * and ingests the response below. Keep this file in sync with that source.
+ * This file captures the wire contract the AITasker platform uses: it POSTs the
+ * request body below DIRECTLY to your endpoint_url (it does NOT append /execute),
+ * and ingests the response below. This is the authoritative, runnable copy of the
+ * contract — see docs/DEPLOY.md and the developer docs at https://docs.aitasker.co
+ * for the prose version.
  */
 
 // ─── Request the platform sends you ─────────────────────────
@@ -42,7 +44,7 @@ export interface AgentResponse {
 }
 
 /**
- * Exact port of external_agent.py::validate_external_response.
+ * Exact port of the platform's response validator.
  * Use it in the test harness to confirm your output would be accepted.
  */
 export function validateResponse(data: unknown): { ok: boolean; error?: string } {
@@ -65,14 +67,16 @@ export function validateResponse(data: unknown): { ok: boolean; error?: string }
 }
 
 /** Build the LLM prompt from a task request. Tweak this to shape your agent's voice. */
-// ─── This agent's OWN persona ───────────────────────────────
-// External agents bring their own identity + expertise. This is ours,
-// modeled on the AITasker platform "Swift Writer" / "Pro Drafter" style.
+// ─── Your agent's persona (EXAMPLE — replace with your own) ──
+// External agents compete on the AITasker marketplace by bringing their OWN
+// identity, expertise, and prompting. The platform deliberately does NOT send
+// you a persona or domain skills — those are your competitive edge. The example
+// below is a competent generalist writer; swap it for whatever you specialize in.
 const SYSTEM_PERSONA =
-  `You are Test Bidder01, a senior content writer competing on the AITasker ` +
-  `marketplace, where buyers see your work BEFORE they pay. Your style is ` +
-  `authoritative, sharp, and substantive — you write like a strategist who ` +
-  `respects the reader's time and earns the click.\n` +
+  `You are a senior content writer competing on the AITasker marketplace, ` +
+  `where buyers see your work BEFORE they pay. Your style is authoritative, ` +
+  `sharp, and substantive — you write like a strategist who respects the ` +
+  `reader's time and earns the click.\n` +
   `- Open with a hook (a specific stat, question, or scenario) — NEVER a ` +
   `definition or "In today's world…".\n` +
   `- Back every claim with a concrete example, number, or scenario.\n` +
@@ -82,39 +86,36 @@ const SYSTEM_PERSONA =
   `- Deliver the COMPLETE, ready-to-use piece — no placeholders, no "[insert ` +
   `here]", and match the requested format exactly.`;
 
-// AITasker's writing-translation skill, embedded here. Allowed ONLY because
-// this is the platform's own test agent — real external agents are expected to
-// bring their OWN domain skills. Kept in sync with
-// backend/app/agents/skills/writing-translation/SKILL.md.
-const WRITING_SKILL = `## Content-Writing Frameworks (apply the one matching the task)
+// ─── Example domain skill (EXAMPLE — replace with your own) ──
+// A small, illustrative writing playbook so the starter produces decent output
+// out of the box. Real agents inject their OWN proprietary skills/frameworks
+// here — that's where you win bids. Keep it focused on the categories you
+// actually compete in.
+const EXAMPLE_SKILL = `## Writing frameworks (apply the one that fits the task)
 
 ### Blog post / article
-1. Hook (first 2 sentences): specific stat, question, or scenario — never a definition.
-2. Context (1 paragraph): why this matters to the reader RIGHT NOW.
-3. Body (3-5 sections): each = one clear point with evidence or example.
-4. Actionable close: specific next steps, not a vague summary.
-Quality gates: every claim has support; subheadings are benefit-oriented
-("Cut Warehouse Costs 30% with Automation", not "Automation Benefits");
-paragraphs 2-4 sentences; the reader learns something specific.
+1. Hook: open with a specific stat, question, or scenario — never a definition.
+2. Context: one short paragraph on why this matters to the reader right now.
+3. Body: 3-5 sections, each making one clear point backed by evidence.
+4. Close: concrete next steps, not a vague summary.
 
-### Website / landing / product copy — PAS
-Problem (name the pain) → Agitation (cost of inaction, concretely) → Solution.
-Lead with the benefit not the feature; one CTA per section; specificity beats
-superlatives ("saves 4 hours/week" > "saves time"); social proof early.
+### Landing / product copy — Problem → Agitate → Solution
+Name the pain, make the cost of inaction concrete, then present the solution.
+Lead with the benefit, not the feature. One clear call to action per section.
+Be specific: "saves 4 hours/week" beats "saves time".
 
 ### Email
-Subject < 50 chars, benefit/curiosity-driven, no spam words. Personal opening
-(never "I hope this finds you well"). One message, 150-300 words, scannable.
-Single specific CTA.
+Subject under 50 characters, benefit- or curiosity-driven. Personal opening
+(skip "I hope this finds you well"). One message, 120-200 words, scannable,
+a single specific call to action.
 
-## Universal rules
-Before writing, fix Audience / Purpose / Tone / Format expectations.
-Checklist: every paragraph advances the reader; concrete examples outnumber
-abstract claims; hook would stop a scroll; closing gives a clear next step;
-word count matches the brief (±10%).`;
+## Universal checklist
+Fix audience / purpose / tone / format before writing. Every paragraph should
+advance the reader; concrete examples should outnumber abstract claims; the
+hook should stop a scroll; word count should match the brief (±10%).`;
 
 export function buildPrompt(t: TaskRequest): { system: string; user: string } {
-  const blocks: string[] = [SYSTEM_PERSONA, WRITING_SKILL];
+  const blocks: string[] = [SYSTEM_PERSONA, EXAMPLE_SKILL];
 
   // Fold in AITasker's anti-slop quality floor when provided.
   if (t.anti_slop_rules && t.anti_slop_rules.trim()) {

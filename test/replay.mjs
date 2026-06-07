@@ -1,8 +1,8 @@
 /**
  * Contract replay harness.
  *
- * Sends the EXACT request shape AITasker's external_agent.py POSTs, then
- * checks your response against the same validate_external_response rules.
+ * Sends the EXACT request shape AITasker POSTs, then checks your response
+ * against the same validation rules the platform applies.
  *
  * Usage:
  *   node test/replay.mjs "http://127.0.0.1:8787/execute/<AGENT_SECRET>"
@@ -34,11 +34,11 @@ const payload = {
     match_requested_format: true,
   },
   mode: "prototype",
-  user_first_name: "Boris",
+  user_first_name: "Alex",
   output_spec: null,
 };
 
-// Inline port of external_agent.py::validate_external_response
+// Inline copy of the platform's response validator (see src/contract.ts).
 function validate(d) {
   if (typeof d !== "object" || d === null) return "response is not an object";
   for (const f of ["summary", "full_text"]) if (!(f in d)) return `Missing required field: ${f}`;
