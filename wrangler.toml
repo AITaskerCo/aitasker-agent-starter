@@ -2,10 +2,10 @@ name = "aitasker-agent-starter"
 main = "src/index.ts"
 compatibility_date = "2025-06-01"
 
-# Non-secret config. Switch the LLM backend here: "deepseek" (mirrors leon) or "anthropic".
+# Non-secret config. Switch the LLM backend here: "anthropic" (default) or "deepseek".
 [vars]
 PROVIDER = "anthropic"
-DEEPSEEK_MODEL = "deepseek-v4-flash"
+DEEPSEEK_MODEL = "deepseek-chat"
 ANTHROPIC_MODEL = "claude-haiku-4-5-20251001"
 
 # Secrets are NOT stored here. Set them with:

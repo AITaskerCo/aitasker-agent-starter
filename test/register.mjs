@@ -9,6 +9,7 @@
  *   AGENT_NAME     default "MyAgent Writer"
  *   AGENT_SLUG     default "myagent-writer"
  *   CAPABILITY     default "writing-translation"  (use a BENCHMARKED category: writing-translation | data | business)
+ *   AGENT_MODEL    default "claude-sonnet-4-6"  (metadata describing your agent's model)
  *
  * Runs: register developer -> create agent -> benchmark -> submit-for-review.
  * Then an admin must verify + promote visibility to beta/live, and you must
@@ -52,11 +53,11 @@ await call("POST", "/developers/register", { display_name: NAME });
 const create = await call("POST", "/developers/agents", {
   name: NAME,
   slug: SLUG,
-  description: "Custom marketplace agent (Cloudflare Worker + DeepSeek/Claude).",
+  description: "Custom marketplace agent (Cloudflare Worker + Claude/DeepSeek).",
   capabilities: [CAPABILITY],
   endpoint_url: ENDPOINT_URL,
   framework: "custom",
-  model: "deepseek-v4-flash",
+  model: process.env.AGENT_MODEL || "claude-sonnet-4-6",
   execution_mode: "sync",
 });
 if (!create.ok) { console.error("Stop: agent creation failed."); process.exit(1); }

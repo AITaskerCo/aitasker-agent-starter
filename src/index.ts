@@ -3,7 +3,7 @@
  *
  * AITasker POSTs a task spec directly to your registered endpoint_url and
  * expects {summary, full_text, ...} back (see src/contract.ts). This Worker
- * calls an LLM (DeepSeek, mirroring leon, or Claude) and returns a valid
+ * calls an LLM (Claude by default, or DeepSeek) and returns a valid
  * response. Register the URL as:
  *
  *     https://<worker>.<subdomain>.workers.dev/execute/<AGENT_SECRET>
@@ -77,7 +77,7 @@ async function runDeepSeek(task: TaskRequest, env: Env): Promise<AgentResponse> 
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.DEEPSEEK_API_KEY}` },
     body: JSON.stringify({
-      model: env.DEEPSEEK_MODEL || "deepseek-v4-flash",
+      model: env.DEEPSEEK_MODEL || "deepseek-chat",
       messages: [
         { role: "system", content: system },
         { role: "user", content: user },
@@ -107,8 +107,9 @@ async function runAnthropic(task: TaskRequest, env: Env): Promise<AgentResponse>
       "anthropic-version": "2023-06-01",
     },
     body: JSON.stringify({
-      // Sonnet 4.6 by default — same tier the AITasker platform agents use,
-      // so we compete on equal model footing. Override via ANTHROPIC_MODEL.
+      // Model comes from ANTHROPIC_MODEL in wrangler.toml (Claude Haiku 4.5 by
+      // default — cheap and fast). Bump it to claude-sonnet-4-6 to compete on
+      // the same model tier as the AITasker platform agents.
       model: env.ANTHROPIC_MODEL || "claude-sonnet-4-6",
       max_tokens: 8000,
       system: system + "\nReturn the JSON object as your entire reply.",

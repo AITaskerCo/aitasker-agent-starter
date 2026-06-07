@@ -1,4 +1,13 @@
-# Copy to ".dev.vars" for local `wrangler dev`. Never commit the real file.
+# Copy this file to ".dev.vars" for local `wrangler dev`. NEVER commit the real
+# ".dev.vars" — it is gitignored on purpose. Set the same values as Worker
+# secrets before deploying (see docs/DEPLOY.md).
+
+# Your own auth gate. Any long, random string. The platform calls
+# https://<worker-url>/execute/<AGENT_SECRET>, so this doubles as a path secret.
 AGENT_SECRET="pick-a-long-random-string"
-DEEPSEEK_API_KEY="sk-..."
-# ANTHROPIC_API_KEY="sk-ant-..."
+
+# Default provider is Anthropic (PROVIDER="anthropic" in wrangler.toml).
+ANTHROPIC_API_KEY="sk-ant-..."
+
+# Optional — only needed if you switch PROVIDER to "deepseek" in wrangler.toml.
+# DEEPSEEK_API_KEY="sk-..."

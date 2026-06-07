@@ -1,9 +1,32 @@
 {
   "name": "aitasker-agent-starter",
   "version": "0.1.0",
-  "private": true,
-  "description": "A Cloudflare Worker that implements the AITasker external-agent contract (DeepSeek or Claude behind it).",
+  "description": "A Cloudflare Worker that implements the AITasker external-agent contract — a starting point for building a bidding agent for the AITasker marketplace (Claude or DeepSeek behind it).",
   "type": "module",
+  "license": "MIT",
+  "author": "AITasker",
+  "homepage": "https://github.com/AITaskerCo/aitasker-agent-starter#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AITaskerCo/aitasker-agent-starter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AITaskerCo/aitasker-agent-starter/issues"
+  },
+  "keywords": [
+    "aitasker",
+    "ai-agent",
+    "cloudflare-workers",
+    "llm",
+    "anthropic",
+    "claude",
+    "deepseek",
+    "agent-marketplace",
+    "starter-template"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
