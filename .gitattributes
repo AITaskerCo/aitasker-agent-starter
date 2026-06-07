@@ -1,0 +1,8 @@
+# Normalize line endings: store LF in the repo, let Git handle checkout.
+* text=auto eol=lf
+
+# Treat lockfiles and binaries sensibly.
+package-lock.json -diff
+*.png binary
+*.jpg binary
+*.ico binary
